@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ink text-zinc-100 font-sans; }
+  h1, h2, h3 { @apply tracking-tight; }
+  ::selection { @apply bg-gold/30 text-white; }
+  *:focus-visible { @apply outline-none ring-2 ring-gold/70 ring-offset-2 ring-offset-ink; }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+}
+
+@layer components {
+  .container-app { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .card { @apply rounded-2xl border border-white/5 bg-ink-700; }
+  .label { @apply mb-1.5 block text-sm font-medium text-zinc-300; }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 text-sm text-zinc-100
+           placeholder:text-zinc-500 transition focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/20
+           disabled:opacity-50;
+  }
+  .section-title { @apply font-display text-3xl font-bold sm:text-4xl; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold; }
+  .gold-text { @apply bg-gradient-to-r from-gold-300 via-gold to-gold-600 bg-clip-text text-transparent; }
+  .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-white/10; }
+}
